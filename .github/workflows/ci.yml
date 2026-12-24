@@ -49,3 +49,36 @@ jobs:
           scan-type: config
           scan-ref: terraform
           exit-code: 1
+
+  preprod:
+    if: github.event_name == 'push'
+    needs: [site, secrets, terraform]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    concurrency: preprod
+    steps:
+      - uses: actions/checkout@v4
+      - name: Mark as pre-prod and hide from search engines
+        run: sed -i "s|<title>|<meta name=\"robots\" content=\"noindex\">\n<meta name=\"version\" content=\"$GITHUB_SHA\">\n<title>[PRE-PROD] |" site/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: site
+      - uses: actions/deploy-pages@v5
+        id: deploy
+      - name: Smoke test
+        env:
+          URL: ${{ steps.deploy.outputs.page_url }}
+        run: |
+          # The CDN can serve the previous version for a moment, so wait for this commit
+          for i in $(seq 1 12); do
+            curl -fsS "$URL?v=$GITHUB_SHA-$i" | grep -q "$GITHUB_SHA" && live=yes && break
+            sleep 5
+          done
+          test "$live" = yes
+          curl -fsS -o /dev/null "${URL}assets/Shubham_Limkar_CV.pdf"

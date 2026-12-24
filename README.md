@@ -1,34 +1,25 @@
 # Portfolio site
 
-**Live:** https://kind-dune-0c3cac10f.5.azurestaticapps.net
+**Pre-prod:** https://srlimkar29.github.io/portfolio-site/
 
-Static portfolio hosted on Azure Static Web Apps (Free plan), provisioned with
-Terraform and shipped by GitHub Actions.
+Static portfolio on GitHub Pages, checked and shipped by GitHub Actions.
 
 ```
-site/        the website (plain HTML)
-terraform/   resource group + Static Web App
-.github/     CI (lint, links, secrets, Terraform checks) and deploy
+site/        the website (plain HTML, no build step)
+.github/     the pipeline
+terraform/   earlier Azure Static Web Apps hosting, kept for reference (not in use)
 ```
 
 ## Pipeline
 
-- **CI** (every push and pull request): HTML lint, broken-link check, secret
-  scan, `terraform fmt` / `validate`, Trivy security scan.
-- **Deploy**: preview site per pull request, production on merge to `main`,
-  then a smoke test. Off until `DEPLOY_ENABLED` is set.
+1. **Checks** (every push and pull request): HTML lint, broken-link check,
+   secret scan, `terraform fmt` / `validate`, Trivy security scan.
+2. **Pre-prod** (push to `main`, only if every check passes): publishes to
+   GitHub Pages, marked `[PRE-PROD]` and hidden from search engines.
+3. **Smoke test**: confirms the exact commit is live and the CV downloads.
 
-## One-time Azure setup
+## Run locally
 
 ```bash
-az login
-export ARM_SUBSCRIPTION_ID=$(az account show --query id -o tsv)
-cd terraform
-terraform init
-terraform apply
-gh secret set AZURE_STATIC_WEB_APPS_API_TOKEN --body "$(terraform output -raw deploy_token)"
-gh variable set SITE_URL --body "$(terraform output -raw site_url)"
-gh variable set DEPLOY_ENABLED --body true
+npx serve site
 ```
-
-Re-run the Deploy workflow (or push a commit) and the site is live.

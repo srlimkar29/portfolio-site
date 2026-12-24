@@ -26,11 +26,11 @@
   :root[data-theme=light]{
     --bg:#f6f8fa;--bg-alt:#fff;--panel:#fff;--border:#d8dee4;
     --text:#1f2328;--text-dim:#57606a;
-    --accent:#00795a;--accent-dim:#00a377;--accent-glow:rgba(0,163,119,.1);
+    --accent:#00795a;--accent-dim:#00694e;--accent-glow:rgba(0,163,119,.1);
     --header:rgba(246,248,250,.85);--on-accent:#fff;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;scroll-padding-top:90px}
   body{
     background:var(--bg);
     color:var(--text);
@@ -55,16 +55,16 @@
     border-bottom:1px solid var(--border);
   }
   nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:var(--maxw);margin:0 auto}
-  .logo{font-family:var(--mono);font-weight:700;color:var(--text);font-size:1.05rem}
+  .logo{font-family:var(--mono);font-weight:700;color:var(--text);font-size:1.05rem;white-space:nowrap}
   .logo span{color:var(--accent)}
-  .navlinks{display:flex;gap:28px;list-style:none;font-family:var(--mono);font-size:.85rem}
+  .navlinks{display:flex;gap:20px;list-style:none;font-family:var(--mono);font-size:.85rem}
   .navlinks a{color:var(--text-dim)}
   .navlinks a:hover{color:var(--accent);text-decoration:none}
-  .navlinks .num{color:var(--accent-dim);margin-right:4px}
-  .navtoggle{display:none;background:none;border:1px solid var(--border);color:var(--text);border-radius:6px;padding:6px 10px;font-family:var(--mono);cursor:pointer}
+  .skip{position:absolute;left:-999px}
+  .skip:focus{left:24px;top:12px;z-index:60;background:var(--bg);padding:8px 14px}
 
   /* Hero */
-  .hero{padding:110px 0 90px;max-width:var(--maxw);margin:0 auto;padding-left:24px;padding-right:24px}
+  .hero{padding:110px 0 90px}
   .eyebrow{font-family:var(--mono);color:var(--accent);font-size:.9rem;margin-bottom:18px;display:flex;align-items:center;gap:10px}
   .eyebrow::before{content:'';width:28px;height:1px;background:var(--accent-dim)}
   h1{font-size:clamp(2.1rem,5vw,3.4rem);font-weight:800;letter-spacing:-.02em;color:var(--text)}
@@ -91,8 +91,10 @@
   .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
   .about-grid p{color:var(--text-dim);margin-bottom:14px}
   .facts{list-style:none;font-family:var(--mono);font-size:.88rem;color:var(--text-dim)}
-  .facts li{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px dashed var(--border)}
+  .facts a,.card-links a{display:inline-block;padding:4px 0}
+  .facts li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 0;border-bottom:1px dashed var(--border)}
   .facts li span:first-child{color:var(--text)}
+  .facts li span:last-child{text-align:right;overflow-wrap:anywhere}
 
   /* Experience timeline */
   .timeline{position:relative;padding-left:28px;border-left:2px solid var(--border)}
@@ -122,7 +124,7 @@
   /* Skills */
   .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
   .skill-cat{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:18px 20px}
-  .skill-cat h4{font-family:var(--mono);font-size:.82rem;color:var(--accent);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em}
+  .skill-cat h3{font-family:var(--mono);font-size:.82rem;color:var(--accent);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em}
   .skill-cat p{color:var(--text-dim);font-size:.88rem;line-height:1.7}
 
   /* Education / Certs */
@@ -180,10 +182,20 @@
     html{scroll-behavior:auto}
   }
 
+  @media(max-width:900px){
+    html{scroll-padding-top:120px}
+    nav{flex-wrap:wrap;row-gap:10px;padding:12px 24px}
+    .navlinks{order:3;width:100%;overflow-x:auto;scrollbar-width:none}
+    .navlinks a{display:block;padding:4px 0}
+    .flow{flex-direction:column;align-items:stretch;row-gap:0}
+    .pipe{flex:0 0 14px;width:2px;margin:0 auto}
+    .pipe::after{display:none}
+  }
   @media(max-width:760px){
     .term-grid{grid-template-columns:1fr}
     .term-cmds{flex-direction:row;flex-wrap:wrap;border-left:0;border-top:1px solid var(--border)}
-    .navlinks{display:none}
+    .section-head h2{white-space:normal}
+    .contact-box{padding:32px 20px}
     .about-grid,.projects,.split{grid-template-columns:1fr}
     .hero{padding:80px 0 60px}
     section{padding:50px 0}
@@ -191,18 +203,19 @@
 </style>
 </head>
 <body>
+<a class="skip" href="#about">Skip to content</a>
 
 <header>
   <nav>
     <div class="logo">&gt; <span>shubham@devops</span></div>
     <ul class="navlinks">
-      <li><a href="#about"><span class="num">01.</span>About</a></li>
-      <li><a href="#experience"><span class="num">02.</span>Experience</a></li>
-      <li><a href="#projects"><span class="num">03.</span>Projects</a></li>
-      <li><a href="#skills"><span class="num">04.</span>Skills</a></li>
-      <li><a href="#education"><span class="num">05.</span>Education</a></li>
-      <li><a href="#build"><span class="num">06.</span>Pipeline</a></li>
-      <li><a href="#contact"><span class="num">07.</span>Contact</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#build">Pipeline</a></li>
+      <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="nav-right">
       <button class="icon-btn" id="theme" type="button" aria-label="Switch between light and dark theme">◐</button>
@@ -368,16 +381,16 @@
   <section id="skills">
     <div class="section-head"><h2><span class="idx">04.</span> Skills</h2><div class="line"></div></div>
     <div class="skills-grid">
-      <div class="skill-cat"><h4>Cloud Platforms</h4><p>Amazon Web Services, Microsoft Azure</p></div>
-      <div class="skill-cat"><h4>Containerization</h4><p>Docker, Kubernetes</p></div>
-      <div class="skill-cat"><h4>CI/CD &amp; IaC</h4><p>Azure DevOps, GitHub Actions, Jenkins, Terraform, Ansible</p></div>
-      <div class="skill-cat"><h4>Monitoring</h4><p>Datadog, PagerDuty, Splunk, CloudWatch, Prometheus, Grafana</p></div>
-      <div class="skill-cat"><h4>Languages &amp; Databases</h4><p>Python, C, C++, Shell Scripting, SQL, MongoDB</p></div>
-      <div class="skill-cat"><h4>Networking</h4><p>TCP/IP, DNS, HTTP/S, VPC, Load Balancers, Security Groups, SSL/TLS</p></div>
-      <div class="skill-cat"><h4>Security &amp; Compliance</h4><p>GDPR, IAM</p></div>
-      <div class="skill-cat"><h4>ITSM &amp; Ticketing</h4><p>Jira, Confluence, BMC Remedy/Helix</p></div>
-      <div class="skill-cat"><h4>Practices</h4><p>ITIL, SLI/SLO, Incident Response, RCA</p></div>
-      <div class="skill-cat"><h4>Operating Systems</h4><p>Windows, Linux</p></div>
+      <div class="skill-cat"><h3>Cloud Platforms</h3><p>Amazon Web Services, Microsoft Azure</p></div>
+      <div class="skill-cat"><h3>Containerization</h3><p>Docker, Kubernetes</p></div>
+      <div class="skill-cat"><h3>CI/CD &amp; IaC</h3><p>Azure DevOps, GitHub Actions, Jenkins, Terraform, Ansible</p></div>
+      <div class="skill-cat"><h3>Monitoring</h3><p>Datadog, PagerDuty, Splunk, CloudWatch, Prometheus, Grafana</p></div>
+      <div class="skill-cat"><h3>Languages &amp; Databases</h3><p>Python, C, C++, Shell Scripting, SQL, MongoDB</p></div>
+      <div class="skill-cat"><h3>Networking</h3><p>TCP/IP, DNS, HTTP/S, VPC, Load Balancers, Security Groups, SSL/TLS</p></div>
+      <div class="skill-cat"><h3>Security &amp; Compliance</h3><p>GDPR, IAM</p></div>
+      <div class="skill-cat"><h3>ITSM &amp; Ticketing</h3><p>Jira, Confluence, BMC Remedy/Helix</p></div>
+      <div class="skill-cat"><h3>Practices</h3><p>ITIL, SLI/SLO, Incident Response, RCA</p></div>
+      <div class="skill-cat"><h3>Operating Systems</h3><p>Windows, Linux</p></div>
     </div>
   </section>
 
@@ -400,16 +413,14 @@
 
   <section id="build">
     <div class="section-head"><h2><span class="idx">06.</span> How this site ships</h2><div class="line"></div></div>
-    <div class="flow" role="img" aria-label="Pipeline: git push, CI checks, Terraform, deploy to Azure, smoke test">
+    <div class="flow" role="img" aria-label="Pipeline: git push, CI checks, deploy to pre-prod, smoke test">
       <div class="node">git push</div><div class="pipe"></div>
-      <div class="node">CI<small>lint · links · gitleaks · Trivy</small></div><div class="pipe"></div>
-      <div class="node">Terraform<small>fmt · validate</small></div><div class="pipe"></div>
-      <div class="node">Deploy<small>Azure Static Web Apps</small></div><div class="pipe"></div>
-      <div class="node">Smoke test</div>
+      <div class="node">CI<small>lint · links · secret scan</small></div><div class="pipe"></div>
+      <div class="node">Pre-prod<small>GitHub Pages</small></div><div class="pipe"></div>
+      <div class="node">Smoke test<small>right version · CV loads</small></div>
     </div>
     <ul class="facts">
-        <li><span>Hosting</span><span>Azure Static Web Apps (Free)</span></li>
-        <li><span>Infrastructure</span><span>Terraform</span></li>
+        <li><span>Hosting</span><span>GitHub Pages</span></li>
         <li><span>CI/CD</span><span>GitHub Actions</span></li>
         <li><span>Monthly cost</span><span>€0</span></li>
         <li><span>Source</span><span><a href="https://github.com/srlimkar29/portfolio-site" target="_blank" rel="noopener">srlimkar29/portfolio-site</a></span></li>
@@ -490,6 +501,7 @@
   });
   $$('.term-cmds button').forEach(b => b.onclick = () => exec(b.dataset.cmd));
   console.assert(run('kubectl get skills').includes('Docker') && run('nope').startsWith('command not found'), 'terminal self-check failed');
+  exec('whoami');
 
   // Scroll reveal
   if (!reduced && 'IntersectionObserver' in window) {
