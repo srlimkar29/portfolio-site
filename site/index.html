@@ -3,514 +3,285 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shubham Limkar — DevOps &amp; Site Reliability Engineer</title>
-<meta name="description" content="Shubham Limkar — DevOps & Site Reliability Engineer. AWS, Azure, Kubernetes, Terraform, CI/CD.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22 fill=%22%2300e5a0%22>&gt;_</text></svg>">
+<title>Shubham Limkar, DevOps and Site Reliability Engineer</title>
+<meta name="description" content="DevOps and Site Reliability Engineer in Dublin. AWS, Azure, Kubernetes, Terraform and CI/CD, with 99.9% uptime across 50+ microservices at Vodafone.">
+<meta property="og:title" content="Shubham Limkar, DevOps and Site Reliability Engineer">
+<meta property="og:description" content="I build cloud systems that stay up.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%233b0a1c%22/><text x=%2250%22 y=%2268%22 font-size=%2252%22 font-weight=%22700%22 font-family=%22sans-serif%22 text-anchor=%22middle%22 fill=%22%23a5f0f7%22>SL</text></svg>">
+<link rel="preload" href="assets/fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-  :root{
-    --bg:#0a0e14;
-    --bg-alt:#0f1420;
-    --panel:#111827;
-    --border:#1f2937;
-    --text:#e5e9f0;
-    --text-dim:#8b93a7;
-    --accent:#00e5a0;
-    --accent-dim:#00a377;
-    --accent-glow:rgba(0,229,160,.15);
-    --mono:'JetBrains Mono','Fira Code',Consolas,'Courier New',monospace;
-    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
-    --maxw:960px;
-    --header:rgba(10,14,20,.85);
-    --on-accent:#04120c;
-  }
-  :root[data-theme=light]{
-    --bg:#f6f8fa;--bg-alt:#fff;--panel:#fff;--border:#d8dee4;
-    --text:#1f2328;--text-dim:#57606a;
-    --accent:#00795a;--accent-dim:#00694e;--accent-glow:rgba(0,163,119,.1);
-    --header:rgba(246,248,250,.85);--on-accent:#fff;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scroll-padding-top:90px}
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:var(--sans);
-    line-height:1.6;
-    background-image:
-      radial-gradient(circle at 15% 0%, var(--accent-glow), transparent 35%),
-      radial-gradient(circle at 85% 15%, rgba(0,150,255,.08), transparent 35%);
-    background-attachment:fixed;
-  }
-  a{color:var(--accent);text-decoration:none}
-  a:hover{text-decoration:underline}
-  ::selection{background:var(--accent);color:#04120c}
+  @font-face{font-family:Familjen;src:url(assets/fonts/familjen-grotesk.woff2) format("woff2");font-weight:400 700;font-display:swap}
+  @font-face{font-family:Hanken;src:url(assets/fonts/hanken-grotesk.woff2) format("woff2");font-weight:100 900;font-display:swap}
+  /* deep: burgundy base. c1 coral glow, c2 and c3 blend with it. pop: cyan button. text: accent on white. page: tinted background */
+  :root{--deep:#3b0a1c;--c1:#ff8266;--c2:#a3183f;--c3:#6d1230;--pop:#a5f0f7;--text:#8a1538;--page:#fdf6f4;--ink:#2a0a14;--soft:color-mix(in srgb,#fff 28%,var(--ink));--line:color-mix(in srgb,#fff 86%,var(--ink));--r:26px}
+  *{box-sizing:border-box;min-width:0}
+  html{scroll-behavior:smooth;scroll-padding-top:84px;-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--page);color:var(--ink);font:400 18px/1.55 Hanken,system-ui,sans-serif;overflow-x:clip}
+  h1,h2,h3,p,ul,dl,dd,figure{margin:0;padding:0}
+  ul{list-style:none}
+  a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:.07em}
+  :focus-visible{outline:3px solid currentColor;outline-offset:4px}
+  h1,h2,h3{font-family:Familjen,system-ui,sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1;text-wrap:balance}
+  h2{font-size:clamp(38px,5vw,66px)}
+  .w{max-width:1240px;margin:auto;padding-inline:max(4vw,16px)}
+  #projects,#education{scroll-margin-top:32px}
+  .band{padding-block:clamp(52px,6.5vw,96px)}
+  .split{display:grid;grid-template-columns:minmax(0,3.4fr) minmax(0,8.6fr);gap:28px clamp(28px,4vw,60px)}
+  .skip{position:absolute;left:-999px;background:#fff;color:var(--ink);padding:12px 16px;z-index:9}
+  .skip:focus{left:8px;top:8px}
+  .btn{display:inline-block;padding:13px 24px;border-radius:99px;font-weight:650;text-decoration:none;color:#fff;background:color-mix(in srgb,var(--deep) 50%,transparent);box-shadow:inset 0 0 0 1.5px #ffffff59;transition:transform .2s,background-color .2s,color .2s}
+  .btn.fill{background:var(--pop);color:var(--ink);box-shadow:0 10px 30px -12px var(--pop)}
+  .btn:hover{background:#fff;color:var(--ink);transform:translateY(-2px)}
 
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  /* the blended background, used for the hero, the lead result and contact */
+  .mesh{position:relative;isolation:isolate;overflow:hidden;background:var(--deep);color:#fff;border-radius:var(--r)}
+  .mesh::before{content:"";position:absolute;inset:-18%;z-index:-1;background:
+    radial-gradient(34% 44% at 84% 26%,var(--c1),transparent),
+    radial-gradient(46% 56% at 68% 92%,var(--c2),transparent),
+    radial-gradient(42% 60% at 8% 100%,var(--c3),transparent);animation:drift 22s ease-in-out infinite alternate}
+  .mesh::after{content:"";position:absolute;inset:0;z-index:-1;opacity:.13;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+  @keyframes drift{to{transform:translate(-5%,4%) scale(1.08)}}
 
-  /* Nav */
-  header{
-    position:sticky;top:0;z-index:50;
-    background:var(--header);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--border);
-  }
-  nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:var(--maxw);margin:0 auto}
-  .logo{font-family:var(--mono);font-weight:700;color:var(--text);font-size:1.05rem;white-space:nowrap}
-  .logo span{color:var(--accent)}
-  .navlinks{display:flex;gap:20px;list-style:none;font-family:var(--mono);font-size:.85rem}
-  .navlinks a{color:var(--text-dim)}
-  .navlinks a:hover{color:var(--accent);text-decoration:none}
-  .skip{position:absolute;left:-999px}
-  .skip:focus{left:24px;top:12px;z-index:60;background:var(--bg);padding:8px 14px}
+  header{position:sticky;top:22px;z-index:5;margin:22px auto -82px;max-width:1240px;padding-inline:max(4vw,16px)}
+  header .bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 24px;min-height:60px;padding:6px 8px 6px 24px;border-radius:99px;color:#fff;background:color-mix(in srgb,var(--deep) 88%,transparent);box-shadow:inset 0 0 0 1px #ffffff2e,0 14px 34px -18px var(--deep);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+  .name{font:700 22px/1.2 Familjen,system-ui,sans-serif;letter-spacing:-.02em;text-decoration:none;padding-block:8px}
+  header nav{display:flex;flex-wrap:wrap}
+  header nav a{text-decoration:none;padding:11px 15px;font-weight:550;font-size:17px;border-radius:99px;transition:background-color .2s}
+  header nav a:hover{background:#ffffff26}
 
-  /* Hero */
-  .hero{padding:110px 0 90px}
-  .eyebrow{font-family:var(--mono);color:var(--accent);font-size:.9rem;margin-bottom:18px;display:flex;align-items:center;gap:10px}
-  .eyebrow::before{content:'';width:28px;height:1px;background:var(--accent-dim)}
-  h1{font-size:clamp(2.1rem,5vw,3.4rem);font-weight:800;letter-spacing:-.02em;color:var(--text)}
-  h1 .accent{color:var(--accent)}
-  .role{font-family:var(--mono);font-size:clamp(1.1rem,2.5vw,1.5rem);color:var(--text-dim);margin-top:10px}
-  .summary{max-width:640px;color:var(--text-dim);margin-top:22px;font-size:1.02rem}
-  .badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-  .badge{font-family:var(--mono);font-size:.78rem;color:var(--accent);border:1px solid var(--accent-dim);padding:4px 10px;border-radius:20px;background:var(--accent-glow)}
-  .hero-cta{margin-top:34px;display:flex;gap:16px;flex-wrap:wrap}
-  .btn{font-family:var(--mono);font-size:.9rem;padding:12px 22px;border-radius:8px;border:1px solid var(--accent-dim);transition:all .2s}
-  .btn-primary{background:var(--accent);color:var(--on-accent);font-weight:600}
-  .btn-primary:hover{background:var(--accent-dim);text-decoration:none;transform:translateY(-1px)}
-  .btn-ghost{color:var(--text);border-color:var(--border)}
-  .btn-ghost:hover{border-color:var(--accent-dim);color:var(--accent);text-decoration:none}
+  .hero{position:relative;margin:10px 10px 0;padding:clamp(116px,9.4vw,150px) 0 0}
+  .hero .mesh{position:absolute;inset:0 0 72px}
+  .hero .w{position:relative;color:#fff;display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:0 clamp(28px,5vw,72px);align-items:end}
+  .hero .say{padding-bottom:calc(72px + clamp(34px,3.6vw,60px))}
+  #role{font-size:20px;font-weight:550}
+  h1{font-size:clamp(50px,7.2vw,104px);line-height:.95;letter-spacing:-.04em;text-wrap:wrap;max-width:6.6em;margin-top:16px}
+  .lead{font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:35em;margin-top:clamp(22px,2.4vw,32px)}
+  .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .photo{display:block;width:100%;height:auto;border-radius:var(--r);box-shadow:0 34px 60px -26px var(--deep),0 0 0 6px var(--page)}
+  .certified{position:absolute;bottom:0;left:0;right:0;height:72px;display:grid;align-items:center;color:var(--ink);pointer-events:none}
+  .certified .w{display:block;width:100%;color:var(--ink)}
+  .certified p{max-width:60%;color:var(--soft)}
+  .certified b{color:var(--ink)}
 
-  /* Section shell */
-  section{padding:70px 0}
-  .section-head{display:flex;align-items:center;gap:16px;margin-bottom:36px}
-  .section-head h2{font-family:var(--mono);font-size:1.5rem;color:var(--text);white-space:nowrap}
-  .section-head .idx{color:var(--accent)}
-  .section-head .line{height:1px;background:var(--border);flex:1}
+  .card{background:#fff;border-radius:var(--r);padding:clamp(22px,2.4vw,32px);box-shadow:0 0 0 1px var(--line),0 18px 40px -30px color-mix(in srgb,var(--ink) 55%,transparent)}
+  #experience h2,#skills h2,#projects h2{margin-bottom:clamp(30px,4vw,52px)}
+  .who h3{font-size:clamp(30px,3vw,40px)}
+  .who p{margin-top:6px;color:var(--soft)}
+  .who .role{color:var(--ink);font-weight:650;margin-top:12px}
+  .job .who{align-self:start;position:sticky;top:112px}
+  .job+.job{margin-top:clamp(36px,4vw,56px)}
+  .wins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .wins b{display:block;font:700 23px/1.2 Familjen,system-ui,sans-serif;letter-spacing:-.015em;margin-bottom:8px}
+  .wins .mesh{grid-column:1/-1;padding:clamp(24px,3vw,40px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px clamp(24px,3.4vw,48px);align-items:center}
+  .wins .mesh::before{inset:0;background:radial-gradient(30% 60% at 104% -6%,var(--c1),transparent),radial-gradient(60% 90% at 30% 120%,var(--c2),transparent),radial-gradient(50% 90% at 0 0,var(--c3),transparent)}
+  .wins .mesh b{font-size:clamp(68px,9vw,124px);line-height:.9;letter-spacing:-.05em;margin:0}
+  .wins .mesh p{font-size:19px}
+  .wins .mesh p strong{display:block;font:700 25px/1.2 Familjen,system-ui,sans-serif;letter-spacing:-.015em;margin-bottom:6px}
 
-  /* About */
-  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
-  .about-grid p{color:var(--text-dim);margin-bottom:14px}
-  .facts{list-style:none;font-family:var(--mono);font-size:.88rem;color:var(--text-dim)}
-  .facts a,.card-links a{display:inline-block;padding:4px 0}
-  .facts li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 0;border-bottom:1px dashed var(--border)}
-  .facts li span:first-child{color:var(--text)}
-  .facts li span:last-child{text-align:right;overflow-wrap:anywhere}
+  .projs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .proj{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;background:var(--ink);color:#fff;border-radius:var(--r);padding:clamp(24px,3.4vw,46px)}
+  .proj::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(70% 46% at 100% 0,var(--c2),transparent),radial-gradient(40% 30% at 78% 0,var(--c1),transparent);opacity:.62}
+  .proj+.proj::before{background:radial-gradient(70% 46% at 100% 100%,var(--c3),transparent),radial-gradient(44% 34% at 70% 100%,var(--c1),transparent);opacity:.5}
+  .proj h3{font-size:clamp(32px,3.5vw,48px);max-width:11em}
+  .proj .when{margin-top:12px;color:color-mix(in srgb,var(--pop) 50%,#fff);font-weight:600}
+  .proj .what{font-size:21px;line-height:1.42;margin-top:20px}
+  .proj ul{margin:22px 0 32px}
+  .proj li{padding-block:11px;border-top:1px solid #ffffff2b}
+  .proj .btn{margin-top:auto;align-self:start}
 
-  /* Experience timeline */
-  .timeline{position:relative;padding-left:28px;border-left:2px solid var(--border)}
-  .tl-item{position:relative;padding-bottom:44px}
-  .tl-item:last-child{padding-bottom:0}
-  .tl-item::before{content:'';position:absolute;left:-34px;top:4px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--accent)}
-  .tl-head{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:6px}
-  .tl-role{font-weight:700;font-size:1.05rem;color:var(--text)}
-  .tl-company{color:var(--accent);font-family:var(--mono);font-size:.92rem}
-  .tl-date{font-family:var(--mono);font-size:.8rem;color:var(--text-dim);white-space:nowrap}
-  .tl-item ul{margin-top:10px;padding-left:18px;color:var(--text-dim);font-size:.94rem}
-  .tl-item li{margin-bottom:6px}
-  .tl-item li::marker{color:var(--accent-dim)}
+  #skills dl{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:14px}
+  .kit{grid-column:span 3}
+  .kit:nth-child(3){grid-column:span 6}
+  .kit:nth-child(4){grid-column:span 7}
+  .kit:nth-child(5){grid-column:span 5}
+  .kit dt{font-weight:650;margin-bottom:16px}
+  .kit dd{display:flex;flex-wrap:wrap;gap:9px}
+  .kit span{font:700 clamp(19px,2vw,27px)/1 Familjen,system-ui,sans-serif;letter-spacing:-.02em;padding:.52em .82em .56em;border-radius:99px;color:var(--text);background:color-mix(in srgb,var(--pop) 34%,#fff);transition:background-color .2s,color .2s}
+  .kit span:hover{background:var(--text);color:#fff}
+  #skills .more{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:14px}
+  .more div{padding:22px 24px}
+  .more dt{color:var(--soft)}
+  .more dd{font-weight:600}
+  .more dd span+span::before{content:", "}
 
-  /* Projects */
-  .projects{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-  .card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:26px;transition:border-color .2s,transform .2s}
-  .card:hover{border-color:var(--accent-dim);transform:translateY(-2px)}
-  .card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:10px}
-  .card h3{font-size:1.1rem;color:var(--text)}
-  .card .date{font-family:var(--mono);font-size:.75rem;color:var(--text-dim);white-space:nowrap}
-  .card p{color:var(--text-dim);font-size:.92rem;margin-bottom:14px}
-  .tags{display:flex;flex-wrap:wrap;gap:6px}
-  .tag{font-family:var(--mono);font-size:.72rem;color:var(--accent);background:var(--accent-glow);padding:3px 8px;border-radius:5px}
-  .card-links{margin-top:16px;display:flex;gap:14px;font-family:var(--mono);font-size:.8rem}
+  .edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding-bottom:clamp(52px,6.5vw,96px)}
+  .edu h2{font-size:clamp(28px,3vw,40px);margin-bottom:22px}
+  .edu .card{padding:clamp(24px,3.4vw,46px)}
+  .edu p,.edu li{font-size:20px;line-height:1.4}
+  .edu p+p{margin-top:12px;color:var(--soft)}
+  .edu li{padding-block:12px;border-top:1px solid var(--line)}
+  .edu li:first-child{border:0;padding-top:0}
 
-  /* Skills */
-  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-  .skill-cat{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:18px 20px}
-  .skill-cat h3{font-family:var(--mono);font-size:.82rem;color:var(--accent);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em}
-  .skill-cat p{color:var(--text-dim);font-size:.88rem;line-height:1.7}
+  #contact{margin:0 10px 10px}
+  .talk{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px 40px;padding-block:clamp(56px,7vw,104px) clamp(44px,5vw,72px)}
+  .talk h2{width:100%;font-size:clamp(54px,9vw,128px);letter-spacing:-.04em}
+  .talk .mail{padding-block:8px;font:700 clamp(22px,2.7vw,36px)/1.2 Familjen,system-ui,sans-serif;letter-spacing:-.025em}
+  .talk .cta{margin:0}
+  .foot{padding-block:0 26px;font-size:16px}
 
-  /* Education / Certs */
-  .split{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-  .ed-card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:24px}
-  .ed-card h3{color:var(--text);font-size:1rem;margin-bottom:4px}
-  .ed-card .school{color:var(--accent);font-family:var(--mono);font-size:.85rem;margin-bottom:6px}
-  .ed-card .date{font-family:var(--mono);font-size:.75rem;color:var(--text-dim);margin-bottom:10px;display:block}
-  .ed-card p{color:var(--text-dim);font-size:.88rem}
-  .cert-list{list-style:none;margin-top:10px}
-  .cert-list li{font-family:var(--mono);font-size:.85rem;color:var(--text-dim);padding:10px 0;border-bottom:1px dashed var(--border);display:flex;justify-content:space-between;gap:10px}
-  .cert-list li span:first-child{color:var(--text)}
-
-  /* Contact */
-  .contact-box{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:44px;text-align:center}
-  .contact-box h2{font-family:var(--mono);font-size:1.6rem;margin-bottom:12px}
-  .contact-box p{color:var(--text-dim);max-width:480px;margin:0 auto 26px}
-  .contact-links{display:flex;justify-content:center;gap:18px;flex-wrap:wrap}
-
-  footer{padding:30px 0;text-align:center;color:var(--text-dim);font-family:var(--mono);font-size:.78rem;border-top:1px solid var(--border)}
-
-  /* Theme toggle */
-  .nav-right{display:flex;gap:10px;align-items:center}
-  .icon-btn{background:none;border:1px solid var(--border);color:var(--text);border-radius:8px;padding:7px 11px;font-family:var(--mono);font-size:.8rem;cursor:pointer}
-  .icon-btn:hover{border-color:var(--accent-dim);color:var(--accent)}
-
-  /* Terminal */
-  .term{margin-top:40px;background:var(--panel);border:1px solid var(--border);border-radius:10px;font-family:var(--mono);font-size:.84rem;max-width:760px}
-  .term-grid{display:grid;grid-template-columns:1fr 170px}
-  .term-cmds{display:flex;flex-direction:column;gap:6px;padding:14px;border-left:1px solid var(--border);color:var(--text-dim);font-size:.72rem}
-  .term-cmds button{font:inherit;font-size:.78rem;text-align:left;color:var(--accent);background:var(--accent-glow);border:1px solid transparent;border-radius:5px;padding:5px 9px;cursor:pointer}
-  .term-cmds button:hover,.term-cmds button:focus-visible{border-color:var(--accent-dim)}
-  .term-bar{padding:8px 14px;border-bottom:1px solid var(--border);color:var(--text-dim);font-size:.75rem}
-  .term-body{padding:14px}
-  #term-out{white-space:pre-wrap;color:var(--text-dim);max-height:220px;overflow:auto;font-family:inherit}
-  .term-line{display:flex;gap:8px;align-items:center;color:var(--accent)}
-  #term-in{flex:1;background:none;border:0;outline:0;color:var(--text);font:inherit}
-  #term-in:focus-visible{outline:1px dashed var(--accent-dim);outline-offset:3px}
-
-  /* Flow diagrams */
-  .card.wide{grid-column:1/-1}
-  .flow{display:flex;flex-wrap:wrap;align-items:center;row-gap:10px;margin:4px 0 16px;font-family:var(--mono);font-size:.74rem}
-  .node{border:1px solid var(--accent-dim);background:var(--accent-glow);color:var(--text);padding:8px 10px;border-radius:8px;text-align:center}
-  .node small{display:block;color:var(--text-dim);font-size:.68rem}
-  .pipe{flex:1 0 24px;max-width:56px;height:2px;background:var(--border);position:relative;overflow:hidden}
-  .pipe::after{content:'';position:absolute;inset:0 auto 0 0;width:12px;background:var(--accent);animation:flow 1.6s linear infinite}
-  @keyframes flow{from{transform:translateX(-12px)}to{transform:translateX(56px)}}
-
-  /* Scroll reveal (class added by JS, so the page works without it) */
-  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
-  .reveal.in{opacity:1;transform:none}
-  @media(prefers-reduced-motion:reduce){
-    .reveal{opacity:1;transform:none;transition:none}
-    .pipe::after{display:none}
-    html{scroll-behavior:auto}
-  }
-
+  /* cards ease in as they scroll into view, only where the browser can do it without script */
+  @media(prefers-reduced-motion:no-preference){@supports(animation-timeline:view()){
+    .card,.proj,.wins>li{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+    @keyframes rise{from{opacity:.25;transform:translateY(36px)}}
+  }}
   @media(max-width:900px){
-    html{scroll-padding-top:120px}
-    nav{flex-wrap:wrap;row-gap:10px;padding:12px 24px}
-    .navlinks{order:3;width:100%;overflow-x:auto;scrollbar-width:none}
-    .navlinks a{display:block;padding:4px 0}
-    .flow{flex-direction:column;align-items:stretch;row-gap:0}
-    .pipe{flex:0 0 14px;width:2px;margin:0 auto}
-    .pipe::after{display:none}
+    .split{grid-template-columns:minmax(0,1fr)}
+    .job .who{position:static}
+    .kit,.kit:nth-child(n){grid-column:span 6}
+    .kit:nth-child(n+3){grid-column:1/-1}
+    #skills .more{grid-template-columns:repeat(2,minmax(0,1fr))}
+    header nav a{padding-inline:10px;font-size:16px}
   }
-  @media(max-width:760px){
-    .term-grid{grid-template-columns:1fr}
-    .term-cmds{flex-direction:row;flex-wrap:wrap;border-left:0;border-top:1px solid var(--border)}
-    .section-head h2{white-space:normal}
-    .contact-box{padding:32px 20px}
-    .about-grid,.projects,.split{grid-template-columns:1fr}
-    .hero{padding:80px 0 60px}
-    section{padding:50px 0}
+  @media(max-width:640px){
+    :root{--r:22px}
+    html{scroll-padding-top:16px}
+    body{font-size:17px}
+    header{position:absolute;top:0;left:0;right:0;margin:18px 0 0;padding-inline:18px}
+    header .bar{border-radius:20px;padding:6px 6px 4px}
+    .name{padding-inline:10px}
+    header nav{width:100%;flex-wrap:nowrap;justify-content:space-between}
+    header nav a{padding:10px 4px;font-size:clamp(13px,3.9vw,15px)}
+    .hero{padding-top:142px}
+    .hero .w{grid-template-columns:minmax(0,1fr);padding-inline:22px}
+    .hero .say{padding-bottom:36px}
+    .hero figure{width:min(74%,300px)}
+    .photo{box-shadow:0 0 0 6px var(--page)}
+    .hero .mesh{bottom:150px}
+    /* on phones the glow sits beside the photo, not behind text */
+    .mesh::before{inset:0;background:radial-gradient(62% 19% at 108% 68%,var(--c1),transparent),radial-gradient(90% 34% at 40% 104%,var(--c2),transparent),radial-gradient(70% 40% at 0 60%,var(--c3),transparent)}
+    .certified{position:static;height:auto;margin-top:22px}
+    .certified p{max-width:none}
+    #role{font-size:18px}
+    .cta{gap:8px}
+    .btn{padding:12px 17px}
+    .kit:nth-child(n){grid-column:1/-1}
+    .wins,.projs,.edu,#skills .more,.wins .mesh{grid-template-columns:minmax(0,1fr)}
+    .talk,.foot{padding-inline:22px}
   }
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
-<a class="skip" href="#about">Skip to content</a>
+<a class="skip" href="#experience">Skip to content</a>
 
-<header>
-  <nav>
-    <div class="logo">&gt; <span>shubham@devops</span></div>
-    <ul class="navlinks">
-      <li><a href="#about">About</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#education">Education</a></li>
-      <li><a href="#build">Pipeline</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <div class="nav-right">
-      <button class="icon-btn" id="theme" type="button" aria-label="Switch between light and dark theme">◐</button>
-      <a class="btn btn-ghost" style="padding:8px 16px;font-size:.8rem" href="assets/Shubham_Limkar_CV.pdf" target="_blank" rel="noopener">Resume</a>
-    </div>
+<header><div class="bar">
+  <a class="name" href="#top">Shubham Limkar</a>
+  <nav aria-label="Main">
+    <a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a>
   </nav>
-</header>
+</div></header>
 
-<main class="wrap">
-  <section class="hero">
-    <div class="eyebrow">Dublin, Ireland</div>
-    <h1>Shubham Limkar<span class="accent">.</span></h1>
-    <div class="role">DevOps &amp; Site Reliability Engineer</div>
-    <p class="summary">
-      DevOps &amp; SRE with an MSc in Computer Science from University College Dublin and 4+ years of experience
-      building cloud-native applications, microservices, and distributed systems. I work across AWS, Azure,
-      Docker, Kubernetes, and Terraform to design scalable infrastructure, tighten CI/CD pipelines, and ship
-      production-ready systems.
-    </p>
-    <div class="badges">
-      <span class="badge">AWS</span>
-      <span class="badge">Azure</span>
-      <span class="badge">Kubernetes</span>
-      <span class="badge">Terraform</span>
-      <span class="badge">Python</span>
-      <span class="badge">CI/CD</span>
-    </div>
-    <div class="hero-cta">
-      <a class="btn btn-primary" href="assets/Shubham_Limkar_CV.pdf" target="_blank" rel="noopener">Download Résumé</a>
-      <a class="btn btn-ghost" href="#contact">Get in Touch</a>
-      <a class="btn btn-ghost" href="https://github.com/srlimkar29" target="_blank" rel="noopener">GitHub</a>
-    </div>
-    <div class="term">
-      <div class="term-bar">shubham@devops: ~ — type a command or click one</div>
-      <div class="term-grid">
-      <div class="term-body">
-        <pre id="term-out" aria-live="polite"></pre>
-        <label class="term-line">$ <input id="term-in" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Terminal command" placeholder="help"></label>
-      </div>
-      <div class="term-cmds">
-        <span>No typing needed — click one:</span>
-        <button type="button" data-cmd="whoami">whoami</button>
-        <button type="button" data-cmd="experience">experience</button>
-        <button type="button" data-cmd="projects">projects</button>
-        <button type="button" data-cmd="skills">skills</button>
-        <button type="button" data-cmd="certs">certs</button>
-        <button type="button" data-cmd="contact">contact</button>
-        <button type="button" data-cmd="resume">resume</button>
-        <button type="button" data-cmd="clear">clear</button>
-      </div>
+<div class="hero" id="top">
+  <div class="mesh" aria-hidden="true"></div>
+  <div class="w">
+    <div class="say">
+      <p id="role">DevOps and Site Reliability Engineer, Dublin, Ireland</p>
+      <h1>I build cloud systems that stay up.</h1>
+      <p class="lead">At Vodafone I looked after 50+ microservices used by more than a million people, at 99.9% uptime. I work across AWS, Azure, Kubernetes and Terraform, from the first pipeline to the last post&#8209;mortem.</p>
+      <div class="cta">
+        <a class="btn fill" href="assets/Shubham_Limkar_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+        <a class="btn" href="https://www.linkedin.com/in/srlimkar" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/srlimkar29" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
-  </section>
+    <figure><img class="photo" src="assets/shubham-limkar.jpg" width="800" height="1000" alt="Shubham Limkar"></figure>
+  </div>
+  <div class="certified"><div class="w"><p><b>Certified three times:</b> AWS Solutions Architect, AWS Cloud Practitioner and Azure Administrator.</p></div></div>
+</div>
 
-  <section id="about">
-    <div class="section-head"><h2><span class="idx">01.</span> About</h2><div class="line"></div></div>
-    <div class="about-grid">
-      <div>
-        <p>
-          I'm a DevOps engineer with production experience keeping large-scale, high-traffic platforms
-          reliable — most recently maintaining 50+ interconnected microservices serving 1M+ users at
-          Vodafone, with 99.9% uptime across Vodafone UK, VOXI, and VBP digital channels.
-        </p>
-        <p>
-          My focus is the full lifecycle: provisioning infrastructure as code, building CI/CD pipelines that
-          hold up under real release pressure, and instrumenting systems so incidents get caught — and
-          understood — before they become outages.
-        </p>
-      </div>
-      <ul class="facts">
-        <li><span>Location</span><span>Dublin, Ireland</span></li>
-        <li><span>Experience</span><span>4+ years</span></li>
-        <li><span>Education</span><span>MSc CS, University College Dublin</span></li>
-        <li><span>Email</span><span><a href="mailto:shubham.limkar@yahoo.com">shubham.limkar@yahoo.com</a></span></li>
-        <li><span>LinkedIn</span><span><a href="https://www.linkedin.com/in/srlimkar" target="_blank" rel="noopener">in/srlimkar</a></span></li>
+<main>
+  <section id="experience" class="band"><div class="w">
+    <h2>Experience</h2>
+    <article class="job split">
+      <div class="who"><h3>Vodafone</h3><p class="role">DevOps Engineer</p><p>January 2020 to August 2024</p><p>Pune, India</p></div>
+      <ul class="wins">
+        <li class="mesh"><b>99.9%</b><p><strong>Uptime at scale</strong>Ran the AWS and Azure infrastructure behind 50+ connected microservices for Vodafone UK, VOXI and VBP, serving 1M+ users, with Datadog, Splunk, PagerDuty and CloudWatch.</p></li>
+        <li class="card"><b>Faster incident recovery</b>Cut MTTR on P1 and P2 incidents by leading triage, root cause analysis and blameless post-mortems, working with Dev, QA and Security to hold agreed SLIs and SLOs.</li>
+        <li class="card"><b>Consistent, quicker releases</b>Built and managed the CI/CD pipelines for the microservices platform with Azure DevOps and Terraform.</li>
+        <li class="card"><b>Legacy moved to AWS</b>Supported the migration of older infrastructure, checking that environments matched and keeping disruption low.</li>
+        <li class="card"><b>Less manual work</b>Wrote Python and Shell automation for the repetitive jobs in scaling and migration.</li>
+        <li class="card"><b>Ready for launch day</b>Planned capacity for the TBYB launch on PAYG Plus, with eSIM infrastructure for a Glastonbury festival event built around a 15,000-order threshold.</li>
       </ul>
-    </div>
-  </section>
+    </article>
+    <article class="job split">
+      <div class="who"><h3>Dunnes Stores</h3><p class="role">Customer Support Associate</p><p>November 2025 to present</p></div>
+      <p class="card">I track live order fulfilment for a busy Click &amp; Collect operation and report on performance to senior management each week.</p>
+    </article>
+  </div></section>
 
-  <section id="experience">
-    <div class="section-head"><h2><span class="idx">02.</span> Experience</h2><div class="line"></div></div>
-    <div class="timeline">
-      <div class="tl-item">
-        <div class="tl-head">
-          <div><span class="tl-role">DevOps Engineer</span> · <span class="tl-company">Vodafone</span></div>
-          <div class="tl-date">Jan 2020 – Aug 2024</div>
-        </div>
+  <section id="projects" class="band" style="padding-top:0"><div class="w">
+    <h2>Projects</h2>
+    <div class="projs">
+      <article class="proj">
+        <h3>SubLingo</h3>
+        <p class="when">With Microsoft Ireland, May to August 2025</p>
+        <p class="what">Live subtitle translation in 100+ languages for YouTube, Teams and Zoom, through a Chrome extension.</p>
         <ul>
-          <li>Managed and optimised AWS and Azure infrastructure and 50+ interconnected microservices supporting Vodafone UK, VOXI and VBP digital channels serving 1M+ users, sustaining 99.9% uptime using Datadog, Splunk, PagerDuty and CloudWatch.</li>
-          <li>Reduced MTTR on high-severity P1/P2 incidents by leading end-to-end triage, RCA and blameless post-mortems, working across Dev, QA and Security teams to maintain agreed SLIs and SLOs.</li>
-          <li>Improved deployment consistency and release velocity across the microservices platform by building and managing CI/CD pipelines using Azure DevOps and Terraform.</li>
-          <li>Supported migration of legacy infrastructure components to AWS, validating environment parity and minimising service disruption during transition.</li>
-          <li>Reduced manual operational workload during infrastructure scaling and migration by writing Python and Shell scripts to automate repetitive tasks.</li>
-          <li>Supported production readiness and capacity planning for the TBYB product launch on PAYG Plus, provisioning and monitoring eSIM infrastructure for a Glastonbury festival event with a 15,000-order threshold.</li>
+          <li>API responses under 720 ms</li>
+          <li>Azure Container Apps with Kubernetes-based autoscaling, behind API Management</li>
+          <li>FastAPI and React services, with PostgreSQL</li>
+          <li>Azure AI Translator and Speech</li>
+          <li>OAuth 2.0, role-based access and GDPR</li>
+          <li>Shipped with GitHub Actions and Docker</li>
         </ul>
-      </div>
-      <div class="tl-item">
-        <div class="tl-head">
-          <div><span class="tl-role">Customer Support Associate</span> · <span class="tl-company">Dunnes Stores</span></div>
-          <div class="tl-date">Nov 2025 – Present</div>
-        </div>
+        <a class="btn" href="https://github.com/srlimkar29/SubLingo" target="_blank" rel="noopener">SubLingo on GitHub</a>
+      </article>
+      <article class="proj">
+        <h3>AWS ingestion and monitoring platform</h3>
+        <p class="when">April to June 2023</p>
+        <p class="what">A highly available, serverless platform across two availability zones, with all of it defined in Terraform.</p>
         <ul>
-          <li>Monitor the live order management dashboard, tracking hourly fulfilment volumes, customer allocations and delivery sequencing across a high-volume Click &amp; Collect operation.</li>
-          <li>Prepare weekly operational reports for senior management covering order completion rates, throughput metrics and team performance data.</li>
+          <li>API Gateway, Lambda in Python and DynamoDB</li>
+          <li>Reusable Terraform modules</li>
+          <li>Custom VPC with public and private subnets, NAT gateways and a load balancer</li>
+          <li>Least-privilege IAM throughout</li>
+          <li>Remote state in S3 with AES-256 encryption</li>
         </ul>
-      </div>
+        <a class="btn" href="https://github.com/srlimkar29/Timestamp" target="_blank" rel="noopener">Platform on GitHub</a>
+      </article>
     </div>
-  </section>
+  </div></section>
 
-  <section id="projects">
-    <div class="section-head"><h2><span class="idx">03.</span> Projects</h2><div class="line"></div></div>
-    <div class="projects">
-      <div class="card wide">
-        <div class="card-top"><h3>SubLingo — Real-Time Subtitle Translation Platform</h3><span class="date">May – Aug 2025</span></div>
-        <div class="flow" role="img" aria-label="Request flow: Chrome extension to API Management to Container Apps to Azure AI and PostgreSQL">
-          <div class="node">Chrome extension<small>YouTube · Teams · Zoom</small></div><div class="pipe"></div>
-          <div class="node">API Management<small>gateway · OAuth 2.0</small></div><div class="pipe"></div>
-          <div class="node">Container Apps<small>FastAPI · autoscaling</small></div><div class="pipe"></div>
-          <div class="node">Azure AI<small>Speech · Translator</small></div><div class="pipe"></div>
-          <div class="node">PostgreSQL<small>storage</small></div>
-        </div>
-        <p>
-          Cloud-native translation platform built with Microsoft Ireland: Azure Container Apps with
-          Kubernetes-based autoscaling, Azure API Management as gateway, and PostgreSQL for storage.
-          FastAPI + React microservices integrate Azure AI Translator and Speech Recognition for real-time
-          subtitle translation across 100+ languages, plus a Chrome extension (Manifest V3) capturing live
-          captions from YouTube, MS Teams, and Zoom at sub-720ms response times with 94% uptime SLO.
-        </p>
-        <div class="tags">
-          <span class="tag">Azure</span><span class="tag">Kubernetes</span><span class="tag">FastAPI</span>
-          <span class="tag">React</span><span class="tag">OAuth 2.0</span><span class="tag">GitHub Actions</span>
-        </div>
-        <div class="card-links">
-          <a href="https://github.com/srlimkar29/SubLingo" target="_blank" rel="noopener">Repo →</a>
-        </div>
-      </div>
-      <div class="card wide">
-        <div class="card-top"><h3>AWS Cloud Ingestion &amp; Monitoring Platform</h3><span class="date">Apr – Jun 2023</span></div>
-        <div class="flow" role="img" aria-label="Request flow: client to API Gateway to Lambda to DynamoDB">
-          <div class="node">Client<small>HTTPS</small></div><div class="pipe"></div>
-          <div class="node">API Gateway<small>ingest endpoint</small></div><div class="pipe"></div>
-          <div class="node">Lambda<small>Python</small></div><div class="pipe"></div>
-          <div class="node">DynamoDB<small>timestamped records</small></div>
-        </div>
-        <p>
-          Multi-tier, highly available AWS infrastructure across two availability zones using reusable
-          Terraform modules. Serverless ingestion pipeline (API Gateway + Lambda) stores timestamped records
-          in DynamoDB behind a custom VPC with public/private subnets, NAT Gateways, and an ALB for
-          multi-AZ redundancy. Least-privilege IAM throughout, Terraform state in S3 with AES-256 encryption.
-        </p>
-        <div class="tags">
-          <span class="tag">AWS Lambda</span><span class="tag">API Gateway</span><span class="tag">DynamoDB</span>
-          <span class="tag">Terraform</span><span class="tag">VPC</span><span class="tag">IAM</span>
-        </div>
-        <div class="card-links">
-          <a href="https://github.com/srlimkar29/Timestamp" target="_blank" rel="noopener">Repo →</a>
-        </div>
-      </div>
-    </div>
-  </section>
+  <section id="skills" class="band"><div class="w">
+    <h2>Skills</h2>
+    <dl>
+      <div class="card kit"><dt>Cloud</dt><dd><span>AWS</span><span>Azure</span></dd></div>
+      <div class="card kit"><dt>Containers</dt><dd><span>Docker</span><span>Kubernetes</span></dd></div>
+      <div class="card kit"><dt>CI/CD and infrastructure as code</dt><dd><span>Terraform</span><span>Ansible</span><span>Azure DevOps</span><span>GitHub Actions</span><span>Jenkins</span></dd></div>
+      <div class="card kit"><dt>Monitoring</dt><dd><span>Datadog</span><span>Splunk</span><span>PagerDuty</span><span>CloudWatch</span><span>Prometheus</span><span>Grafana</span></dd></div>
+      <div class="card kit"><dt>Reliability</dt><dd><span>SLIs and SLOs</span><span>Incident response</span><span>Root cause analysis</span><span>ITIL</span></dd></div>
+    </dl>
+    <dl class="more">
+      <div class="card"><dt>Languages and databases</dt><dd><span>Python</span><span>Shell</span><span>SQL</span><span>C</span><span>C++</span><span>MongoDB</span></dd></div>
+      <div class="card"><dt>Networking</dt><dd><span>TCP/IP</span><span>DNS</span><span>HTTP/S</span><span>VPC</span><span>Load balancers</span><span>Security groups</span><span>SSL/TLS</span></dd></div>
+      <div class="card"><dt>Security and compliance</dt><dd><span>IAM</span><span>GDPR</span></dd></div>
+      <div class="card"><dt>Service management</dt><dd><span>Jira</span><span>Confluence</span><span>BMC Remedy/Helix</span></dd></div>
+      <div class="card"><dt>Operating systems</dt><dd><span>Linux</span><span>Windows</span></dd></div>
+    </dl>
+  </div></section>
 
-  <section id="skills">
-    <div class="section-head"><h2><span class="idx">04.</span> Skills</h2><div class="line"></div></div>
-    <div class="skills-grid">
-      <div class="skill-cat"><h3>Cloud Platforms</h3><p>Amazon Web Services, Microsoft Azure</p></div>
-      <div class="skill-cat"><h3>Containerization</h3><p>Docker, Kubernetes</p></div>
-      <div class="skill-cat"><h3>CI/CD &amp; IaC</h3><p>Azure DevOps, GitHub Actions, Jenkins, Terraform, Ansible</p></div>
-      <div class="skill-cat"><h3>Monitoring</h3><p>Datadog, PagerDuty, Splunk, CloudWatch, Prometheus, Grafana</p></div>
-      <div class="skill-cat"><h3>Languages &amp; Databases</h3><p>Python, C, C++, Shell Scripting, SQL, MongoDB</p></div>
-      <div class="skill-cat"><h3>Networking</h3><p>TCP/IP, DNS, HTTP/S, VPC, Load Balancers, Security Groups, SSL/TLS</p></div>
-      <div class="skill-cat"><h3>Security &amp; Compliance</h3><p>GDPR, IAM</p></div>
-      <div class="skill-cat"><h3>ITSM &amp; Ticketing</h3><p>Jira, Confluence, BMC Remedy/Helix</p></div>
-      <div class="skill-cat"><h3>Practices</h3><p>ITIL, SLI/SLO, Incident Response, RCA</p></div>
-      <div class="skill-cat"><h3>Operating Systems</h3><p>Windows, Linux</p></div>
-    </div>
-  </section>
+  <section id="education"><div class="w edu">
+    <div class="card"><h2>Education</h2><p><b>MSc Computer Science</b><br>University College Dublin</p><p>September 2024 to August 2025<br>GPA 3.39 of 4</p></div>
+    <div class="card"><h2>Certifications</h2><ul>
+      <li>AWS Certified Solutions Architect, Associate</li>
+      <li>AWS Certified Cloud Practitioner</li>
+      <li>Microsoft Certified: Azure Administrator Associate</li>
+    </ul></div>
+  </div></section>
 
-  <section id="education">
-    <div class="section-head"><h2><span class="idx">05.</span> Education &amp; Certifications</h2><div class="line"></div></div>
-    <div class="split">
-      <div class="ed-card">
-        <h3>MSc in Computer Science</h3>
-        <div class="school">University College Dublin</div>
-        <span class="date">September 2024 – August 2025</span>
-        <p>GPA: 3.39 / 4. Collaborated with Microsoft Ireland to design and deploy SubLingo, a real-time cloud-native translation platform built on Azure.</p>
-      </div>
-      <ul class="cert-list">
-        <li><span>AWS Certified Solutions Architect – Associate</span></li>
-        <li><span>AWS Certified Cloud Practitioner</span></li>
-        <li><span>Microsoft Certified: Azure Administrator Associate</span></li>
-      </ul>
+  <section id="contact" class="mesh"><div class="w talk">
+    <h2>Let's talk.</h2>
+    <a class="mail" href="mailto:shubham.limkar@yahoo.com">shubham.limkar@yahoo.com</a>
+    <div class="cta">
+      <a class="btn fill" href="assets/Shubham_Limkar_CV.pdf" target="_blank" rel="noopener">Download CV</a>
+      <a class="btn" href="tel:+353899590615">+353 89 959 0615</a>
+      <a class="btn" href="https://www.linkedin.com/in/srlimkar" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/srlimkar29" target="_blank" rel="noopener">GitHub</a>
     </div>
-  </section>
-
-  <section id="build">
-    <div class="section-head"><h2><span class="idx">06.</span> How this site ships</h2><div class="line"></div></div>
-    <div class="flow" role="img" aria-label="Pipeline: git push, CI checks, deploy to pre-prod, smoke test">
-      <div class="node">git push</div><div class="pipe"></div>
-      <div class="node">CI<small>lint · links · secret scan</small></div><div class="pipe"></div>
-      <div class="node">Pre-prod<small>GitHub Pages</small></div><div class="pipe"></div>
-      <div class="node">Smoke test<small>right version · CV loads</small></div>
-    </div>
-    <ul class="facts">
-        <li><span>Hosting</span><span>GitHub Pages</span></li>
-        <li><span>CI/CD</span><span>GitHub Actions</span></li>
-        <li><span>Monthly cost</span><span>€0</span></li>
-        <li><span>Source</span><span><a href="https://github.com/srlimkar29/portfolio-site" target="_blank" rel="noopener">srlimkar29/portfolio-site</a></span></li>
-      </ul>
-  </section>
-
-  <section id="contact">
-    <div class="contact-box">
-      <h2>Let's talk<span class="accent">.</span></h2>
-      <p>Always happy to talk infrastructure, reliability and the stories behind the outages. Email or LinkedIn works best.</p>
-      <div class="contact-links">
-        <a class="btn btn-primary" href="mailto:shubham.limkar@yahoo.com">Email Me</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/srlimkar" target="_blank" rel="noopener">LinkedIn</a>
-        <a class="btn btn-ghost" href="https://github.com/srlimkar29" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn-ghost" href="tel:+353899590615">+353 89 959 0615</a>
-      </div>
-    </div>
+  </div>
+  <p class="w foot">This site is tested and deployed by its own GitHub Actions pipeline. <a href="https://github.com/srlimkar29/portfolio-site" target="_blank" rel="noopener">See how it's built</a></p>
   </section>
 </main>
 
-<footer>
-  Built by Shubham Limkar · <span id="year"></span>
-</footer>
-
-<script>
-  document.getElementById('year').textContent = new Date().getFullYear();
-  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // Theme: remembered per browser; storage can be blocked, so it is optional
-  const root = document.documentElement;
-  const toggleTheme = () => {
-    const t = root.dataset.theme === 'light' ? 'dark' : 'light';
-    root.dataset.theme = t;
-    try { localStorage.setItem('theme', t); } catch (e) {}
-    return 'theme: ' + t;
-  };
-  try { if (localStorage.getItem('theme') === 'light') root.dataset.theme = 'light'; } catch (e) {}
-  $('#theme').onclick = toggleTheme;
-
-  // Terminal: answers are read from the page itself, so content lives in one place
-  const clean = e => e.textContent.trim().replace(/\s+/g, ' ');
-  const rows = sel => $$(sel).map(e => [...e.children].map(clean).join('  —  ')).join('\n');
-  const sections = ['about', 'experience', 'projects', 'skills', 'education', 'build', 'contact'];
-  const out = $('#term-out'), inp = $('#term-in');
-  const cmds = {
-    help: () => 'whoami · ls · about · experience · projects · skills · certs · contact · resume · theme · clear\n(cd <section> jumps there)',
-    whoami: () => clean($('.role')) + ' · ' + clean($('.eyebrow')),
-    ls: () => sections.join('  '),
-    about: () => $$('#about p').map(clean).join('\n\n'),
-    experience: () => rows('.tl-head'),
-    projects: () => $$('.card h3').map(e => '• ' + clean(e)).join('\n'),
-    skills: () => rows('.skill-cat'),
-    certs: () => rows('.cert-list li'),
-    education: () => rows('.ed-card'),
-    contact: () => rows('#about .facts li'),
-    build: () => rows('#build .facts li'),
-    resume: () => { window.open('assets/Shubham_Limkar_CV.pdf', '_blank', 'noopener'); return 'opening résumé…'; },
-    theme: toggleTheme,
-    clear: () => { out.textContent = ''; return ''; }
-  };
-  const run = raw => {
-    const jump = /^cd\s+/.test(raw);
-    const c = raw.toLowerCase().replace(/^(cat|cd|open|kubectl get)\s+/, '').replace(/^\W+|\W+$/g, '');
-    if (/^sudo\b/.test(c)) return 'permission denied: nice try';
-    if (jump && sections.includes(c)) { $('#' + c).scrollIntoView(); return 'cd ' + c; }
-    return cmds[c] ? cmds[c]() : 'command not found: ' + raw + ' — type help';
-  };
-  const exec = raw => {
-    const res = run(raw);
-    if (res) out.textContent += '$ ' + raw + '\n' + res + '\n\n';
-    out.scrollTop = out.scrollHeight;
-  };
-  inp.addEventListener('keydown', e => {
-    if (e.key !== 'Enter' || !inp.value.trim()) return;
-    exec(inp.value.trim());
-    inp.value = '';
-  });
-  $$('.term-cmds button').forEach(b => b.onclick = () => exec(b.dataset.cmd));
-  console.assert(run('kubectl get skills').includes('Docker') && run('nope').startsWith('command not found'), 'terminal self-check failed');
-  exec('whoami');
-
-  // Scroll reveal
-  if (!reduced && 'IntersectionObserver' in window) {
-    const io = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting) return;
-      e.target.classList.add('in');
-      io.unobserve(e.target);
-    }), { threshold: .08 });
-    $$('main section:not(.hero)').forEach(el => { el.classList.add('reveal'); io.observe(el); });
-  }
-</script>
 </body>
 </html>
